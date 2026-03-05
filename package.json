@@ -1,0 +1,69 @@
+{
+	"name": "auto-generate-semicolon",
+	"displayName": "Auto Generate Semicolon",
+	"description": "Intelligently inserts semicolons in JavaScript, TypeScript, C, and C++ code",
+	"version": "0.2.0",
+	"publisher": "ayushsadhvani",
+	"icon": "images/icon.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/SemicolonExtension/auto-generate-semicolon"
+	},
+	"engines": {
+		"vscode": "^1.60.0"
+	},
+	"categories": [
+		"Formatters",
+		"Other"
+	],
+	"activationEvents": [
+		"onLanguage:javascript",
+		"onLanguage:typescript",
+		"onLanguage:c",
+		"onLanguage:cpp",
+		"onCommand:auto-generate-semicolon.insertSemicolons",
+		"onStartupFinished"
+	],
+	"main": "src/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "auto-generate-semicolon.insertSemicolons",
+				"title": "Insert Semicolons"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "auto-generate-semicolon.insertSemicolons",
+				"key": "ctrl+shift+;",
+				"mac": "cmd+shift+;",
+				"when": "editorTextFocus"
+			}
+		]
+	},
+	"scripts": {
+		"lint": "eslint .",
+		"pretest": "npm run lint",
+		"test": "node ./test/runTest.js",
+		"package": "node ./package-extension.js",
+		"watch": "echo 'Watch mode is not needed for JavaScript files'"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.60.0",
+		"@types/glob": "^7.1.3",
+		"@types/mocha": "^8.2.2",
+		"@types/node": "14.x",
+		"eslint": "^7.27.0",
+		"glob": "^7.1.7",
+		"mocha": "^8.4.0",
+		"typescript": "^4.3.2",
+		"vscode-test": "^1.5.2"
+	},
+	"__metadata": {
+		"isApplicationScoped": false,
+		"installedTimestamp": 1745571852143,
+		"pinned": true,
+		"source": "vsix",
+		"size": 41935
+	}
+}
